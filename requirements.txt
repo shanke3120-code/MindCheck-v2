@@ -1,0 +1,5 @@
+flask>=3.0,<4.0
+gunicorn>=22.0
+numpy>=2.0,<3.0
+# Pinned: the pickled model in model/ was saved with scikit-learn 1.8.0.
+scikit-learn==1.8.0

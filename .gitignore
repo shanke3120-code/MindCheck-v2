@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Local env files
+.env
+.env.*
+
+# Tooling / OS
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Leftover scaffold caches (not part of this project)
+node_modules/
+.next/
