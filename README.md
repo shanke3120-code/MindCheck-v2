@@ -1,209 +1,234 @@
-# MindCheck — Student Stress & Burnout Predictor
+# 🧠 MindCheck v2 — Student Stress & Burnout Predictor
 
-A single-page web app that turns 20 quick questions about student life into a clear stress reading: a stress band (Low / Medium / High), the model's probabilities, the answers that stand out, and a short action plan.
+<p align="center">
+  <strong>An AI-powered platform for understanding student stress patterns and identifying potential burnout risks.</strong>
+</p>
 
-The prediction is served by a tuned **random forest** (200 decision trees, 90.9% hold-out accuracy) trained on 1,100 student records. This project rebuilds an earlier Streamlit prototype as a Flask app with a fully custom, responsive front end and sliders for every numeric scale.
+<p align="center">
+  <a href="https://mindcheck-v2.onrender.com">🚀 Live Demo</a> •
+  <a href="https://github.com/shanke3120-code/MindCheck-v2">📂 GitHub Repository</a>
+</p>
 
-| Home | Result |
-| --- | --- |
-| ![MindCheck home page](docs/preview-home.png) | ![MindCheck result reading](docs/preview-result.png) |
+---
 
-## Features
+## 🌐 Live Application
 
-- **20-question check-in** across five areas — mind and mood, body and sleep, living space, academic life, and social life.
-- **Sliders for every numeric scale.** Each slider has labelled steps, a live value chip above the track, and clickable tick marks. The two categorical questions (mental health history, blood pressure) use segmented pills instead.
-- **Live progress.** Per-section counters, an overall progress bar, and a button that unlocks only when all 20 answers are set. A sticky bottom action bar keeps progress and the submit button reachable on mobile.
-- **Result reading.** Stress band, model confidence, an animated probability-breakdown bar chart of the three bands, the signals that shaped the reading, and a personalised action plan built from the flagged areas.
-- **Dark mode.** A header toggle switches between the light "mist paper" palette and a deep-pine dark palette, remembers the choice in `localStorage`, and otherwise follows the system preference.
-- **Optional name badge.** Enter a name to get a deterministic mascot persona on the reading (an emoji pair plus a title like *Iron Knight* or *Cigar Skull*). The name is hashed in the browser and never sent to the server.
-- **Cursor-reactive hero.** The hero background is a canvas dot field that bends away from the pointer, and the example result card tilts with it. Both respect reduced-motion and touch devices.
-- **Floating action plan.** Plan cards bob gently, lift on hover, and get an icon per life area.
-- **Sample profiles.** "Thriving", "Stretched thin" and "Overwhelmed" fill the whole form and run the model instantly — handy for demos.
-- **Copy summary** to share or save the reading as plain text, including the persona when a name is set.
-- **Shareable result links.** "Copy share link" copies a URL that carries the answers (and the optional name) in the URL hash — `#r=<20 digits>&n=<name>`. Opening it re-runs the model and shows the reading under a "Shared reading" banner with a "Take the check" shortcut. Because the hash never leaves the browser, the server only ever sees the same single `POST /api/predict` request. Malformed or out-of-range codes are ignored. Reloading a link that matches a saved check-in keeps it as your own reading.
-- **Local check-in history.** Every reading you run is saved to this browser's `localStorage` (the 12 most recent), listed under "Your check-in history" with its band, time, confidence and a mini probability bar. Click an entry to reopen it, or "Clear history" (two clicks) to wipe it. Shared links you open are not added to your history.
-- **Responsive and accessible.** Mobile-first layout, keyboard-operable sliders and pills, visible focus states, ARIA live progress, reduced-motion support, and semantic HTML.
-- **No accounts, no server-side storage.** Answers are validated on the server, scored in one request, and never written to disk or a database. Check-in history lives only in the browser.
+**Try MindCheck v2:** https://mindcheck-v2.onrender.com
 
-## Tech stack
+MindCheck is a responsive web application that uses Machine Learning to analyze student lifestyle, academic pressure, mental well-being, and social factors to estimate their stress level.
 
-| Layer | Tools |
-| --- | --- |
-| Backend | Python 3.11+, Flask, scikit-learn 1.8.0, NumPy |
-| Front end | Server-rendered Jinja template, vanilla CSS, vanilla JavaScript (no build step) |
-| Model | `RandomForestClassifier` trained with scikit-learn, stored as `model/stress_predictor_model.pkl` |
+It transforms a simple 20-question check-in into an understandable result with stress classification, probability scores, important contributing factors, and personalized suggestions.
 
-## Project structure
+> Note: The application is hosted on Render's free tier. The first request after inactivity may take some time to load.
+
+## 📸 Application Preview
+
+### Homepage
+![MindCheck Homepage](docs/preview-home.png)
+
+### Prediction Results
+![MindCheck Results](docs/preview-result.png)
+
+## ✨ Key Features
+
+- **20-question assessment:** Evaluates five major areas of student life: mental well-being, physical health, living environment, academics, and social life.
+- **ML-powered prediction:** Classifies student stress into Low, Medium, or High categories.
+- **Probability visualization:** Displays the model's predicted probabilities for all three categories.
+- **Personalized insights:** Highlights important factors contributing to the predicted stress level.
+- **Actionable recommendations:** Generates suggestions based on identified areas of concern.
+- **Interactive UI:** Modern, responsive interface with sliders, progress tracking, and smooth interactions.
+- **Dark Mode:** Supports light and dark themes.
+- **Sample Profiles:** Quickly test the application using predefined student profiles.
+- **Check-in History:** Saves recent assessments locally in the browser.
+- **Shareable Results:** Allows users to share a result through a generated link.
+- **Privacy-conscious:** No user accounts or server-side storage of assessment responses.
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend | Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Machine Learning | Scikit-learn |
+| Data Processing | NumPy, Pandas |
+| ML Algorithm | Random Forest Classifier |
+| Model Storage | Pickle |
+| Deployment | Render |
+| Version Control | Git & GitHub |
+
+## 🤖 Machine Learning Model
+
+MindCheck uses a **Random Forest Classifier** trained on a student stress dataset.
+
+### Dataset Information
+
+- 1,100 student records
+- 20 input features
+- 3 target classes: Low, Medium, and High
+- Balanced class distribution
+
+### Model Configuration
+
+| Parameter | Value |
+|---|---|
+| Algorithm | Random Forest Classifier |
+| Number of Trees | 200 |
+| Max Depth | None |
+| Min Samples Split | 5 |
+| Min Samples Leaf | 2 |
+| Random State | 42 |
+
+### Model Performance
+
+**90.9% accuracy** on the held-out test dataset using an 80:20 stratified train-test split.
+
+The model was tuned using GridSearchCV.
+
+*Note: This is an experimental ML result on the project's dataset and does not represent guaranteed real-world prediction accuracy.*
+
+## ⚙️ How It Works
+
+1. **User Assessment:** Students answer 20 questions covering different aspects of their lives.
+2. **Data Processing:** Answers are validated and mapped to the numerical features expected by the trained model.
+3. **ML Prediction:** The Random Forest Classifier predicts the most likely stress category.
+4. **Result Analysis:** The application displays the predicted category and probability distribution.
+5. **Personalized Insights:** Rule-based logic identifies important contributing factors and generates actionable suggestions.
+
+## 📁 Project Structure
 
 ```text
-.
-├── app.py                      # Flask app: page, schema, /api/predict, signals & plan logic
-├── train_model.py              # Retrains the random forest from data/ and saves the pickle
+MindCheck-v2/
+│
+├── app.py
+├── train_model.py
 ├── requirements.txt
-├── Procfile                    # gunicorn start command for Python hosts
-├── templates/
-│   └── index.html              # Single-page UI rendered from the question schema
-├── static/
-│   ├── css/style.css
-│   └── js/app.js
-├── model/
-│   ├── stress_predictor_model.pkl   # Tuned random forest (used at runtime)
-│   └── scaler.pkl                   # Standard scaler from the notebook (not used at inference)
+├── Procfile
+├── README.md
+│
 ├── data/
-│   └── StressLevelDataset.csv       # 1,100 records, 20 features + stress_level
+│   └── StressLevelDataset.csv
+│
+├── model/
+│   ├── stress_predictor_model.pkl
+│   └── scaler.pkl
+│
 ├── notebook/
-│   └── student_burnout_predictor.ipynb   # EDA, model comparison and tuning
-├── docs/                       # README screenshots
+│   └── student_burnout_predictor.ipynb
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
+│
+├── templates/
+│   └── index.html
+│
+├── docs/
+│   ├── preview-home.png
+│   └── preview-result.png
+│
 └── tests/
-    └── test_api.py             # Endpoint and model-mapping checks (optional, uses unittest)
+    └── test_api.py
 ```
 
-## Run locally
+## 🚀 Run Locally
 
-Requires **Python 3.11 or newer** (tested on 3.13).
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/shanke3120-code/MindCheck-v2.git
+```
+
+```bash
+cd MindCheck-v2
+```
+
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+```
+
+### 3. Activate the environment
+
+**Windows (PowerShell):**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Run the application
+
+```bash
 python app.py
 ```
 
-Open <http://localhost:5000>. `PORT` and `FLASK_DEBUG=1` are respected if you want a different port or auto-reload.
+Open your browser and visit:
 
-Run the checks with:
+```text
+http://127.0.0.1:5000
+```
+
+## 🧪 Run Tests
+
+The project includes automated tests for API validation, model input mapping, and sample prediction profiles.
+
+Run the tests using:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## How the reading is produced
+## 🔌 API Endpoints
 
-1. **Answer the check-in.** Each slider position maps to the numeric value the model was trained on (see the table below).
-2. **The forest votes.** The 20 values are passed to 200 decision trees. Each tree votes Low, Medium or High; the average of the leaf class distributions gives the three probabilities shown in the result. The predicted band is the class with the highest probability, and its probability is shown as the model confidence.
-3. **Signals and plan.** Separate rule-based logic flags answers sitting in an elevated range (for example "Poor sleep" or "Heavy study load") and assembles an action plan for the flagged areas. These rules describe the answer pattern — they do not change the model's prediction.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Loads the main application |
+| POST | `/api/predict` | Generates a stress prediction |
+| GET | `/api/health` | Checks API and model availability |
 
-### How the 20 answers map to the model
+## ☁️ Deployment
 
-Higher model values always mean *more* of the label: for frequency scales that means more frequent, and for quality scales the slider is reversed so "Excellent" maps to the top of the scale.
+MindCheck v2 is deployed using **Render** and connected to the GitHub repository for automatic deployments.
 
-| # | Question | Model feature | Mapping |
-| --- | --- | --- | --- |
-| 1 | How often do you feel anxious or worried? | `anxiety_level` | Never 0, Rarely 4, Sometimes 8, Often 12, Very often 16, Always 20 |
-| 2 | How do you feel about yourself overall? | `self_esteem` | Very negative 3, Mostly negative 9, Mixed 15, Mostly positive 21, Very positive 26, Excellent 30 |
-| 3 | Have you ever been diagnosed with a mental health condition? | `mental_health_history` | No 0, Yes 1 |
-| 4 | How often do you feel sad, empty or hopeless? | `depression` | Never 0, Rarely 5, Sometimes 10, Often 15, Very often 20, Always 25 |
-| 5 | How would you rate your sleep quality? | `sleep_quality` | Excellent 5, Good 4, Average 3, Poor 2, Very poor 1, Terrible 0 |
-| 6 | How often do you get headaches? | `headache` | Never 0 … Always 5 |
-| 7 | What is your blood pressure like? | `blood_pressure` | Normal 1, Slightly high 2, Very high 3 |
-| 8 | How often do you have breathing difficulties? | `breathing_problem` | Never 0 … Always 5 |
-| 9 | How noisy is your home or study space? | `noise_level` | Never 0 … Always 5 |
-| 10 | How are your living conditions overall? | `living_conditions` | Excellent 5, Good 4, Average 3, Poor 2, Very poor 1, Terrible 0 |
-| 11 | How safe do you feel day to day? | `safety` | Very safe 5, Safe 4, Mostly safe 3, Uneasy 2, Unsafe 1, Very unsafe 0 |
-| 12 | Are your basic needs met (food, shelter, clothing)? | `basic_needs` | Fully met 5, Mostly met 4, Okay 3, Stretched 2, Often unmet 1, Barely met 0 |
-| 13 | How is your academic performance right now? | `academic_performance` | Excellent 5, Good 4, Average 3, Below average 2, Poor 1, Failing 0 |
-| 14 | How heavy is your current study load? | `study_load` | Very light 0, Light 1, Manageable 2, Heavy 3, Very heavy 4, Overwhelming 5 |
-| 15 | How is your relationship with your teachers? | `teacher_student_relationship` | Excellent 5, Good 4, Average 3, Poor 2, Very poor 1, Terrible 0 |
-| 16 | How worried are you about your future career? | `future_career_concerns` | Never 0 … Always 5 |
-| 17 | How much support do you get from friends and family? | `social_support` | No support 0, Little support 1, Some support 2, Strong support 3 |
-| 18 | How much peer pressure do you feel? | `peer_pressure` | Never 0 … Always 5 |
-| 19 | How active are you in extracurricular activities? | `extracurricular_activities` | Never 0 … Always 5 |
-| 20 | How often have you experienced bullying or harassment? | `bullying` | Never 0 … Always 5 |
+- Hosting: Render
+- Runtime: Python 3
+- Application Server: Gunicorn
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `gunicorn app:app`
 
-The question schema lives in `app.py`, so the form, server-side validation, signal rules and model mapping all share a single source of truth.
+Live URL: https://mindcheck-v2.onrender.com
 
-## API
+## 🔒 Disclaimer
 
-### `POST /api/predict`
+MindCheck is an educational Machine Learning project intended for student self-reflection and awareness.
 
-Request body — `answers` maps every question id to the chosen slider step or option index:
+It is not a medical device and does not provide clinical diagnoses or replace professional mental health assessment.
 
-```json
-{
-  "answers": {
-    "anxiety": 3, "self_esteem": 2, "mental_history": 0, "depression": 3,
-    "sleep_quality": 3, "headache": 3, "blood_pressure": 1, "breathing": 1,
-    "noise": 3, "living": 2, "safety": 1, "needs": 1,
-    "academic": 2, "study_load": 4, "teacher_rel": 2, "career": 3,
-    "social_support": 2, "peer_pressure": 3, "extracurricular": 2, "bullying": 1
-  }
-}
-```
+The predictions should be interpreted as experimental indicators, not definitive conclusions about a student's mental health.
 
-Response (abridged):
+## 🎯 Project Objective
 
-```json
-{
-  "band": "medium",
-  "label": "Medium stress",
-  "summary": "Your answers point to a moderate stress load. You are managing, but a few areas are pulling hard. The plan below targets those first.",
-  "confidence": 49.7,
-  "probabilities": { "low": 21.6, "medium": 49.7, "high": 28.7 },
-  "signals": [
-    { "label": "Moderate anxiety", "severity": "medium" },
-    { "label": "Poor sleep", "severity": "high" }
-  ],
-  "plan": [
-    {
-      "id": "sleep",
-      "title": "Protect your sleep window",
-      "why": "You rated your sleep as average or worse.",
-      "tips": ["Aim for 7–9 hours and keep the same wake time, even on weekends."]
-    }
-  ]
-}
-```
+The objective of MindCheck is to demonstrate how Machine Learning, data analysis, and modern web development can be combined to create an interactive tool for student stress awareness.
 
-Invalid or incomplete payloads return `400` with a short explanation. Every question id must be an integer inside its step range; nothing is trusted from the client beyond those step indices.
+The project brings together data preprocessing, model training, prediction APIs, frontend development, testing, and cloud deployment in one end-to-end application.
 
-### `GET /api/health`
+---
 
-```json
-{ "status": "ok", "trees": 200 }
-```
-
-## Model details
-
-- **Data:** `data/StressLevelDataset.csv` — 1,100 records, 20 features and a balanced three-class target (373 low / 358 medium / 369 high).
-- **Model:** `RandomForestClassifier` with the parameters chosen by `GridSearchCV` in the notebook: `n_estimators=200`, `max_depth=None`, `min_samples_split=5`, `min_samples_leaf=2`, `random_state=42`.
-- **Evaluation:** 80/20 stratified split (`random_state=42`). Test accuracy **90.9%** on 220 held-out students (precision/recall 0.88–0.94 per class); best cross-validated accuracy during tuning **88.2%**.
-- **Baselines from the notebook:** logistic regression 88.2% (on scaled features), decision tree 85.5%, untuned random forest 89.1%.
-- **No scaling at inference:** the forest was fitted on raw feature values. `model/scaler.pkl` is kept only because the notebook also saved it for the logistic-regression baseline.
-- **Pickle compatibility:** the model was saved with scikit-learn **1.8.0**, so `requirements.txt` pins that version. If you upgrade scikit-learn, retrain with `train_model.py`.
-
-### Retraining
-
-```bash
-python train_model.py
-```
-
-This reloads the CSV, reproduces the tuned forest, prints the hold-out report, and overwrites `model/stress_predictor_model.pkl` and `model/scaler.pkl`. The script reproduces the shipped model exactly (identical probabilities on all 1,100 rows).
-
-## Deploying
-
-The app is a standard Flask WSGI app and includes a `Procfile`:
-
-```bash
-gunicorn app:app --bind 0.0.0.0:$PORT
-```
-
-Any Python host works (Render, Railway, PythonAnywhere, a small VM). Two notes:
-
-- Start command: `gunicorn app:app --bind 0.0.0.0:$PORT`.
-- Include `model/` in the deploy — the app loads the pickle at startup.
-
-## Accessibility and privacy notes
-
-- Sliders and choice pills are real form controls with labels, `aria-valuetext` announcements and visible focus rings; ticks are optional pointer shortcuts for the same slider values.
-- Result updates move focus to the result heading and the spectrum carries a text description of the probabilities.
-- The progress region is an ARIA live region; the submit button stays disabled (and explained) until every question has an answer.
-- `prefers-reduced-motion` disables entrance animations and smooth scrolling.
-- No cookies, analytics or storage: the JSON answers are used for one prediction and discarded.
-
-## Background
-
-I originally built this as a Streamlit app with dropdown menus (`stress_predictor_app_1.py`). This version keeps the same model and questionnaire but replaces the dropdowns with sliders, rebuilds the UI as a responsive single-page site, and moves the signals, action plan and validation into a small Flask API.
-
-## Disclaimer
-
-MindCheck is a self-reflection tool built for a student ML project. It is **not** a medical device or diagnosis. If you are struggling or in crisis, contact your campus counsellor, a local crisis line, or someone you trust.
+<p align="center">
+  <strong>Built with ❤️ using Python, Machine Learning, and Flask.</strong>
+</p>
