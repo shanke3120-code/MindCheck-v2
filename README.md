@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://mindcheck-v2.onrender.com">🚀 Live Demo</a> •
+  <a href="mind-check-v2.vercel.app">🚀 Live Demo</a> •
   <a href="https://github.com/shanke3120-code/MindCheck-v2">📂 GitHub Repository</a>
 </p>
 
@@ -13,13 +13,13 @@
 
 ## 🌐 Live Application
 
-**Try MindCheck v2:** https://mindcheck-v2.onrender.com
+**Try MindCheck v2:** mind-check-v2.vercel.app
 
 MindCheck is a responsive web application that uses Machine Learning to analyze student lifestyle, academic pressure, mental well-being, and social factors to estimate their stress level.
 
 It transforms a simple 20-question check-in into an understandable result with stress classification, probability scores, important contributing factors, and personalized suggestions.
 
-> Note: The application is hosted on Render's free tier. The first request after inactivity may take some time to load.
+> Hosted on Vercel's free Hobby plan. The first visit after a quiet period may be slightly slower.
 
 ## 📸 Application Preview
 
@@ -41,7 +41,7 @@ It transforms a simple 20-question check-in into an understandable result with s
 - **Sample Profiles:** Quickly test the application using predefined student profiles.
 - **Check-in History:** Saves recent assessments locally in the browser.
 - **Shareable Results:** Allows users to share a result through a generated link.
-- **Privacy-conscious:** No user accounts or server-side storage of assessment responses.
+- **Privacy-conscious:** No accounts, and the app does not save responses on the server. A shared link contains your answers (and your name, if entered), so share it only with people you trust.
 
 ## 🛠️ Tech Stack
 
@@ -51,10 +51,10 @@ It transforms a simple 20-question check-in into an understandable result with s
 | Backend | Flask |
 | Frontend | HTML, CSS, JavaScript |
 | Machine Learning | Scikit-learn |
-| Data Processing | NumPy, Pandas |
+| Data Processing | NumPy (app), Pandas (notebook) |
 | ML Algorithm | Random Forest Classifier |
 | Model Storage | Pickle |
-| Deployment | Render |
+| Deployment | Vercel |
 | Version Control | Git & GitHub |
 
 ## 🤖 Machine Learning Model
@@ -83,7 +83,16 @@ MindCheck uses a **Random Forest Classifier** trained on a student stress datase
 
 **90.9% accuracy** on the held-out test dataset using an 80:20 stratified train-test split.
 
-The model was tuned using GridSearchCV.
+The model was tuned using GridSearchCV (5-fold cross-validation, best CV accuracy 88.2%).
+
+### Model Comparison
+
+| Model | Test Accuracy |
+|---|---|
+| Decision Tree | 85.5% |
+| Logistic Regression | 88.2% |
+| Random Forest (default) | 89.1% |
+| **Random Forest (tuned)** | **90.9%** |
 
 *Note: This is an experimental ML result on the project's dataset and does not represent guaranteed real-world prediction accuracy.*
 
@@ -116,11 +125,12 @@ MindCheck-v2/
 ├── notebook/
 │   └── student_burnout_predictor.ipynb
 │
-├── static/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── app.js
+├── public/
+│   └── static/
+│       ├── css/
+│       │   └── style.css
+│       └── js/
+│           └── app.js
 │
 ├── templates/
 │   └── index.html
@@ -203,15 +213,12 @@ python -m unittest discover -s tests -v
 
 ## ☁️ Deployment
 
-MindCheck v2 is deployed using **Render** and connected to the GitHub repository for automatic deployments.
+MindCheck v2 is deployed on **Vercel**, connected to this GitHub repository. Every push to `main` redeploys the site.
 
-- Hosting: Render
-- Runtime: Python 3
-- Application Server: Gunicorn
-- Build Command: `pip install -r requirements.txt`
-- Start Command: `gunicorn app:app`
+- Vercel detects Flask from `requirements.txt` and runs `app.py`.
+- Static files are served from `public/static/`.
 
-Live URL: https://mindcheck-v2.onrender.com
+Live URL: https://YOUR-LINK
 
 ## 🔒 Disclaimer
 
