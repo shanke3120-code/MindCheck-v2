@@ -1,19 +1,31 @@
-# 🧠 MindCheck v2 — Student Stress & Burnout Predictor
+<h1 align="center">🧠 MindCheck v2</h1>
 
 <p align="center">
-  <strong>An AI-powered platform for understanding student stress patterns and identifying potential burnout risks.</strong>
+  <strong>Know your stress load before it runs the term.</strong><br>
+  A 20-question student stress and burnout check powered by Machine Learning.
 </p>
 
 <p align="center">
-  <a href="mind-check-v2.vercel.app">🚀 Live Demo</a> •
-  <a href="https://github.com/shanke3120-code/MindCheck-v2">📂 GitHub Repository</a>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel">
+  <img src="https://img.shields.io/badge/Test_Accuracy-90.9%25-2ea44f?style=for-the-badge" alt="Test accuracy 90.9%">
+</p>
+
+<p align="center">
+  <a href="https://mind-check-v2.vercel.app"><strong>🚀 Try the Live Demo</strong></a> ·
+  <a href="#-key-features">✨ Features</a> ·
+  <a href="#-machine-learning-model">🤖 Model</a> ·
+  <a href="#-run-locally">💻 Run Locally</a> ·
+  <a href="#-author">👤 Author</a>
 </p>
 
 ---
 
 ## 🌐 Live Application
 
-**Try MindCheck v2:** mind-check-v2.vercel.app
+**Try MindCheck v2:** https://mind-check-v2.vercel.app
 
 MindCheck is a responsive web application that uses Machine Learning to analyze student lifestyle, academic pressure, mental well-being, and social factors to estimate their stress level.
 
@@ -218,7 +230,7 @@ MindCheck v2 is deployed on **Vercel**, connected to this GitHub repository. Eve
 - Vercel detects Flask from `requirements.txt` and runs `app.py`.
 - Static files are served from `public/static/`.
 
-Live URL: https://YOUR-LINK
+Live URL: https://mind-check-v2.vercel.app
 
 ## 🔒 Disclaimer
 
@@ -236,6 +248,18 @@ The project brings together data preprocessing, model training, prediction APIs,
 
 ---
 
-<p align="center">
-  <strong>Built with ❤️ using Python, Machine Learning, and Flask.</strong>
-</p>
+## 👤 Author
+
+<div align="center">
+
+### Shashank Kumar Jha
+
+B.Tech Computer Science (Data Science) · Jamia Millia Islamia · Class of 2028
+
+<a href="https://github.com/shanke3120-code"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+<a href="https://www.linkedin.com/in/shashank-jha-520689325/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
+<a href="mailto:shanke3120@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+
+⭐ **If you found this project useful, consider giving it a star.**
+
+</div>
