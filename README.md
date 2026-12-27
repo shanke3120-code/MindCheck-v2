@@ -6,14 +6,6 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
-  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn">
-  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel">
-  <img src="https://img.shields.io/badge/Test_Accuracy-90.9%25-2ea44f?style=for-the-badge" alt="Test accuracy 90.9%">
-</p>
-
-<p align="center">
   <a href="https://mind-check-v2.vercel.app"><strong>🚀 Try the Live Demo</strong></a> ·
   <a href="#-key-features">✨ Features</a> ·
   <a href="#-machine-learning-model">🤖 Model</a> ·
