@@ -511,7 +511,8 @@ with MODEL_PATH.open("rb") as model_file:
 if list(MODEL.classes_) != [0, 1, 2]:
     raise RuntimeError("Expected the model to expose the classes [0, 1, 2].")
 
-app = Flask(__name__)
+# Static files now live in public/static, but their URL stays /static/...
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 
 
 def model_input(answers: dict[str, int]) -> np.ndarray:
